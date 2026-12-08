@@ -48,7 +48,7 @@ python3 -m http.server 8000   # then open http://127.0.0.1:8000/
 | Page | Role | Contents |
 | --- | --- | --- |
 | `index.html` | Overview | Hero, four `.area` blocks, `.notes` (other topics / study order / selection criteria), footer |
-| `courses.html` | Catalogue | Hero with a back link, `#toc` chips, twelve `.section` blocks, `.steps` route |
+| `courses.html` | Catalogue | Hero with a back link, `#toc` chips, eleven `.section` blocks, `.steps` route |
 
 Both pages share `assets/css/site.css` and `assets/js/site.js`; page titles come from
 `data-title-zh` / `data-title-en` on `<body>`, so the language switch also swaps the browser title.
@@ -114,5 +114,5 @@ and were fixed:
 
 ## Status
 
-The course guide is in place: an overview page, a catalogue of 37 courses in twelve sections, and a
+The course guide is in place: an overview page, a catalogue of 37 courses in eleven sections, and a
 suggested route. `notes/`, `problems/` and `refs/` are still empty.
