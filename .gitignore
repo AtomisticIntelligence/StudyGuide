@@ -34,3 +34,6 @@ Thumbs.db
 .env.*
 *.pem
 *.key
+
+# Internal research notes — not part of the published course list
+notes/research-*.md

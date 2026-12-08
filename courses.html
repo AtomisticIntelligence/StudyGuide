@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课程目录 · AI for Science 学习指南</title>
+<meta name="description" content="AI for Science 学习指南的完整课程目录：前置基础、材料科学基础、机器学习、深度学习、大语言模型、智能体、图神经网络、强化学习、优化与数据库。">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+// Runs before first paint so the page never flashes the wrong language.
+// Order: ?lang= in the URL > saved choice (中/EN button) > browser language.
+(function () {
+  var lang = 'zh';
+  var sys = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  if (sys) lang = /^zh\b/i.test(sys) ? 'zh' : 'en';
+  try {
+    var saved = localStorage.getItem('ail-lang');
+    if (saved === 'en' || saved === 'zh') lang = saved;
+  } catch (e) {}
+  var m = /[?&]lang=(en|zh)\b/.exec(location.search);
+  if (m) lang = m[1];
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+})();
+</script>
+</head>
+<body data-page="courses" data-title-zh="课程目录 · AI for Science 学习指南" data-title-en="Course Catalogue · AI for Science Study Guide">
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="原子智能实验室 Atomistic Intelligence Lab">
+      <img class="brand__logo" src="assets/img/logo/AtomisticIntelligenceLab_horizontal_whitepurple.svg" alt="Atomistic Intelligence Lab">
+      <span class="brand__cn l-zh">原子智能实验室</span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Main">
+      <a href="index.html"><span class="l-en">Overview</span><span class="l-zh">概览</span></a>
+      <a href="courses.html" aria-current="page"><span class="l-en">Course catalogue</span><span class="l-zh">课程目录</span></a>
+      <a class="nav__cta" href="https://atomisticintelligence.github.io/" target="_blank" rel="noopener"><span class="l-en">Lab site ↗</span><span class="l-zh">实验室主页 ↗</span></a>
+    </nav>
+    <div class="nav__tools">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="切换语言 / Switch language">
+        <span class="lang-toggle__opt lang-toggle__opt--zh">中</span>
+        <span class="lang-toggle__opt lang-toggle__opt--en">EN</span>
+      </button>
+      <button class="nav__burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="hero__eyebrow"><span class="l-en">Course catalogue</span><span class="l-zh">课程目录</span></p>
+      <h1><span class="l-en">Course catalogue</span><span class="l-zh">课程目录</span></h1>
+      <p class="hero__sub"><span class="l-en">The complete list of courses and teaching materials, with links. Sections 0–10 follow a learning order; the last section gives the dependency order between the courses.</span><span class="l-zh">完整课程与教材清单及链接。第 0–10 节按学习顺序排列，最后一节给出课程之间的依赖顺序。</span></p>
+      <div class="hero__actions">
+        <a class="btn btn--ghost" href="index.html"><span class="l-en">← Overview</span><span class="l-zh">← 概览</span></a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="Sections">
+    <div class="wrap chips"><a class="chip" href="#prereq"><span class="l-en">0 · Prerequisites</span><span class="l-zh">0 · 前置基础</span></a><a class="chip" href="#materials"><span class="l-en">1 · Materials Science Foundations</span><span class="l-zh">1 · 材料科学基础</span></a><a class="chip" href="#dft"><span class="l-en">2 · Density Functional Theory</span><span class="l-zh">2 · 密度泛函理论</span></a><a class="chip" href="#ml"><span class="l-en">3 · Machine Learning</span><span class="l-zh">3 · 机器学习</span></a><a class="chip" href="#dl"><span class="l-en">4 · Deep Learning</span><span class="l-zh">4 · 深度学习</span></a><a class="chip" href="#llm"><span class="l-en">5 · Large Language Models</span><span class="l-zh">5 · 大语言模型</span></a><a class="chip" href="#agents"><span class="l-en">6 · Agents</span><span class="l-zh">6 · 智能体</span></a><a class="chip" href="#gnn"><span class="l-en">7 · Graph Neural Networks</span><span class="l-zh">7 · 图神经网络</span></a><a class="chip" href="#rl"><span class="l-en">8 · Reinforcement Learning</span><span class="l-zh">8 · 强化学习</span></a><a class="chip" href="#opt"><span class="l-en">9 · Optimisation</span><span class="l-zh">9 · 优化</span></a><a class="chip" href="#db"><span class="l-en">10 · Databases</span><span class="l-zh">10 · 数据库</span></a><a class="chip" href="#a4s"><span class="l-en">11 · AI for Science</span><span class="l-zh">11 · 面向材料与化学的机器学习</span></a><a class="chip" href="#path"><span class="l-en">Route</span><span class="l-zh">建议路线</span></a></div>
+  </nav>
+
+  <section class="section" id="prereq">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">0</span>
+        <h2><span class="l-en">Prerequisites</span><span class="l-zh">前置基础</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">Mathematical and programming background. These can be worked through alongside the machine-learning courses.</span><span class="l-zh">数学与编程基础，可以与机器学习课程并行补齐。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">3Blue1Brown: Essence of Linear Algebra / Essence of Calculus</span><span class="l-zh">3Blue1Brown：《线性代数的本质》《微积分的本质》</span></h3>
+          <p class="course__meta"><span class="l-en">Video series · Free · about 6 hours</span><span class="l-zh">视频系列 · 免费 · 合计约 6 小时</span></p>
+          <p class="course__desc"><span class="l-en">Animated explanations of the central ideas of linear algebra and calculus, for intuition before formalism.</span><span class="l-zh">以动画讲解线性代数与微积分的核心概念，用于在形式化推导之前建立直觉。</span></p>
+          <div class="course__links"><a class="pill" href="https://www.3blue1brown.com/topics/linear-algebra" target="_blank" rel="noopener"><span class="l-en">Linear algebra</span><span class="l-zh">线性代数</span></a><a class="pill" href="https://www.3blue1brown.com/topics/calculus" target="_blank" rel="noopener"><span class="l-en">Calculus</span><span class="l-zh">微积分</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">MIT 18.06 Linear Algebra</span><span class="l-zh">MIT 18.06 线性代数</span></h3>
+          <p class="course__meta"><span class="l-en">MIT OCW · Video lectures · Free</span><span class="l-zh">MIT OCW · 视频 + 讲义 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Gilbert Strang's course: vector spaces, eigenvalues, least squares and numerical methods, with problem sets.</span><span class="l-zh">Gilbert Strang 讲授，覆盖向量空间、特征值、最小二乘与数值方法，配有习题。</span></p>
+          <div class="course__links"><a class="pill" href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener"><span class="l-en">MIT OCW</span><span class="l-zh">MIT OCW</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Python, NumPy and PyTorch</span><span class="l-zh">Python、NumPy 与 PyTorch</span></h3>
+          <p class="course__meta"><span class="l-en">Practice · No separate course required</span><span class="l-zh">练习 · 无需单独安排课程</span></p>
+          <p class="course__desc"><span class="l-en">Programming is acquired while working through the machine-learning courses rather than as a separate course.</span><span class="l-zh">编程能力在机器学习课程中同步习得，不必单独安排课程。</span></p>
+          
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="materials">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">1</span>
+        <h2><span class="l-en">Materials Science Foundations</span><span class="l-zh">材料科学基础</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">The materials background that the rest of the guide assumes: thermodynamics, phase equilibria and solid-state chemistry, with an elective series on solid-state physics.</span><span class="l-zh">后续内容所依赖的材料学基础：热力学、相平衡与固体化学；另附可作为选修的固体物理系列视频。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">Thermodynamics — MSE 201 (UC Berkeley)</span><span class="l-zh">热力学（MSE 201，UC Berkeley）</span></h3>
+          <p class="course__meta"><span class="l-en">Video lectures · 29 lectures · Free</span><span class="l-zh">课堂录像 · 29 讲 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Gerbrand Ceder’s lecture recordings: the fundamental relations of thermodynamics, free energy and phase equilibria, as the basis for interpreting computed energies and phase stability.</span><span class="l-zh">Gerbrand Ceder 的课堂录像，涵盖热力学基本关系、自由能与相平衡，是解读计算能量与相稳定性的基础。</span></p>
+          <div class="course__links"><a class="pill" href="https://www.youtube.com/@thermodynamics-prof.gerbra3063/videos" target="_blank" rel="noopener"><span class="l-en">Lecture recordings</span><span class="l-zh">课堂录像</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Introduction to Solid-State Chemistry (3.091, MIT OCW)</span><span class="l-zh">固体化学导论（3.091，MIT OCW）</span></h3>
+          <p class="course__meta"><span class="l-en">Fall 2018 · 36 lecture videos · problem sets, exams · CC BY-NC-SA</span><span class="l-zh">2018 秋 · 36 讲视频 · 习题与考试 · CC BY-NC-SA</span></p>
+          <p class="course__desc"><span class="l-en">Grossman’s course on atomic and electronic structure, bonding, semiconductors and metals, crystallography and diffraction, defects and diffusion: the vocabulary that a DFT course assumes and rarely re-teaches.</span><span class="l-zh">Grossman 的课程：原子与电子结构、化学键、半导体与金属、晶体学与衍射、缺陷与扩散。这是 DFT 课程默认已掌握、但很少重讲的那部分词汇。</span></p>
+          <div class="course__links"><a class="pill" href="https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/" target="_blank" rel="noopener"><span class="l-en">MIT OCW</span><span class="l-zh">MIT OCW</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Solid State Physics in a Nutshell</span><span class="l-zh">《Solid State Physics in a Nutshell》</span></h3>
+          <p class="course__meta"><span class="l-en">Colorado School of Mines · Short video series · Free</span><span class="l-zh">科罗拉多矿业学院 · 短视频系列 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Short topic-by-topic videos recorded for the solid-state physics course at the Colorado School of Mines and keyed to Kittel’s textbook: bonding, crystal structure, diffraction, the free-electron model, band structure and semiconductors. An elective for readers who want the electronic-structure background.</span><span class="l-zh">科罗拉多矿业学院固体物理课程的配套短视频，按主题编号，参照 Kittel 教材：化学键、晶体结构、衍射、自由电子模型、能带结构与半导体。需要补充电子结构背景时可选修。</span></p>
+          <div class="course__links"><a class="pill" href="https://www.youtube.com/@solidstatephysicsinanutshe2372" target="_blank" rel="noopener"><span class="l-en">YouTube</span><span class="l-zh">YouTube</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dft">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">2</span>
+        <h2><span class="l-en">Density Functional Theory</span><span class="l-zh">密度泛函理论</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">How the total energy of a material is actually computed: the chain from the many-body problem to plane waves, pseudopotentials and converged results. Two complete courses and two short on-ramps; the earliest recording is from 2020.</span><span class="l-zh">材料的总能量究竟如何算出来：从多体问题到平面波、赝势与收敛判据的链条。两门完整课程、两个短入门；最早的一份录像是 2020 年的。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">Foundations of Density Functional Theory (ESC-597, Penn State)</span><span class="l-zh">密度泛函理论基础（ESC-597，宾州州立大学）</span></h3>
+          <p class="course__meta"><span class="l-en">Vincent Meunier · Fall 2024 · 19 lectures + slides + quizzes with solutions · Free</span><span class="l-zh">Vincent Meunier · 2024 秋 · 19 讲视频 + 幻灯片 + 含解答的习题 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">A complete and current course: Hartree-Fock for one and many electrons, the Hohenberg-Kohn theorems, Thomas-Fermi, Kohn-Sham, LDA, the band-gap problem, GGA, meta-GGA and hybrid functionals, van der Waals corrections, and the practical choice of basis sets and functionals.</span><span class="l-zh">完整且最新的课程：单电子与多电子 Hartree-Fock 方法、Hohenberg-Kohn 定理、Thomas-Fermi、Kohn-Sham、LDA、带隙问题、GGA、meta-GGA 与杂化泛函、范德华修正，以及基组与泛函的实际选择。</span></p>
+          <div class="course__links"><a class="pill" href="https://sites.psu.edu/icmp/online-courses/dft24/" target="_blank" rel="noopener"><span class="l-en">Course site</span><span class="l-zh">课程主页</span></a><a class="pill" href="https://www.youtube.com/playlist?list=PLDDCux6-RwmX5ffJedljH3gAbNdM8hvZz" target="_blank" rel="noopener"><span class="l-en">YouTube</span><span class="l-zh">YouTube</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Density-Functional Theory for Experimentalists (PARADIM summer school)</span><span class="l-zh">面向实验研究者的密度泛函理论（PARADIM 暑期学校）</span></h3>
+          <p class="course__meta"><span class="l-en">Johns Hopkins PARADIM · July 2021 · 16 recorded sessions · Free</span><span class="l-zh">约翰霍普金斯 PARADIM · 2021 年 7 月 · 16 讲录像 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Ten theory lectures by Feliciano Giustino, from the many-body problem through plane waves and pseudopotentials to phonons and dielectric response, followed by five Quantum ESPRESSO practicals by Betul Pamuk.</span><span class="l-zh">Feliciano Giustino 的十讲理论课，从多体问题、平面波与赝势，讲到声子与介电响应；另有 Betul Pamuk 的五讲 Quantum ESPRESSO 实操。</span></p>
+          <div class="course__links"><a class="pill" href="https://www.paradim.org/DFT_SS_2021/videos" target="_blank" rel="noopener"><span class="l-en">Summer school</span><span class="l-zh">暑期学校</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">A Gentle Introduction to DFT Calculations (Nicola Marzari)</span><span class="l-zh">写给材料学生的 DFT 计算入门（Nicola Marzari）</span></h3>
+          <p class="course__meta"><span class="l-en">Materials Cloud · April 2020 · 3 hours + handout · CC BY-SA</span><span class="l-zh">Materials Cloud · 2020 年 4 月 · 3 小时 + 讲义 · CC BY-SA</span></p>
+          <p class="course__desc"><span class="l-en">Three recorded sessions: what a density functional is, the total energy, plane waves and the pseudopotential method inside Quantum ESPRESSO, and where DFT stops being accurate. The shortest complete on-ramp before a full course.</span><span class="l-zh">三段录像：什么是密度泛函，总能量、平面波与 Quantum ESPRESSO 中的赝势方法，以及 DFT 的精度边界。进入完整课程前最短的完整入门。</span></p>
+          <div class="course__links"><a class="pill" href="https://www.materialscloud.org/learn/sections/VNL7RL/a-gentle-introduction-to-dft-calculations-april-2020" target="_blank" rel="noopener"><span class="l-en">Materials Cloud</span><span class="l-zh">Materials Cloud</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Introduction to Atomic Scale Modeling (MSE-305, EPFL)</span><span class="l-zh">原子尺度建模导论（MSE-305，洛桑联邦理工）</span></h3>
+          <p class="course__meta"><span class="l-en">Michele Ceriotti · 2023 · Jupyter notebooks + short videos · Free</span><span class="l-zh">Michele Ceriotti · 2023 · Jupyter notebook + 短视频 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">A flipped introduction to modelling at the atomic scale: the concepts are demonstrated in interactive Jupyter notebooks that students run and modify, with a short overview video for each module.</span><span class="l-zh">翻转课堂式的原子尺度建模入门：概念在可交互的 Jupyter notebook 中演示，需要学生自己运行和修改，每个模块配有短视频。</span></p>
+          <div class="course__links"><a class="pill" href="https://www.epfl.ch/labs/cosmo/index-html/teaching/introduction-to-atomic-scale-modeling/" target="_blank" rel="noopener"><span class="l-en">Course site</span><span class="l-zh">课程主页</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="ml">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">3</span>
+        <h2><span class="l-en">Machine Learning</span><span class="l-zh">机器学习</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">One introductory course is sufficient; CS229 is for readers who want the fuller mathematical treatment.</span><span class="l-zh">入门课选一门即可；需要更完整的数学处理时再读 CS229。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">Machine Learning Specialization</span><span class="l-zh">机器学习专项课程</span></h3>
+          <p class="course__meta"><span class="l-en">Andrew Ng · Coursera · Video + assignments · Financial aid available</span><span class="l-zh">吴恩达 · Coursera · 视频 + 编程作业 · 可申请资助</span></p>
+          <p class="course__desc"><span class="l-en">An introduction to supervised learning, unsupervised learning and recommender systems, with programming assignments in Python.</span><span class="l-zh">机器学习入门课程，涵盖监督学习、无监督学习与推荐系统，配有 Python 编程作业。</span></p>
+          <div class="course__links"><a class="pill" href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" rel="noopener"><span class="l-en">Coursera</span><span class="l-zh">Coursera</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Machine Learning (NTU, Hung-yi Lee)</span><span class="l-zh">机器学习（台大，李宏毅）</span></h3>
+          <p class="course__meta"><span class="l-en">Chinese · Video · Assignments · Updated yearly</span><span class="l-zh">中文 · 视频 · 作业 · 每年更新</span></p>
+          <p class="course__desc"><span class="l-en">A full-year course taught in Chinese; recent editions cover transformers, generative models and reinforcement learning.</span><span class="l-zh">以中文讲授的完整课程，近年版本涵盖 Transformer、生成模型与强化学习。</span></p>
+          <div class="course__links"><a class="pill" href="https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php" target="_blank" rel="noopener"><span class="l-en">Course page</span><span class="l-zh">课程主页</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Stanford CS229: Machine Learning</span><span class="l-zh">Stanford CS229：机器学习</span></h3>
+          <p class="course__meta"><span class="l-en">Video · Notes · More mathematics</span><span class="l-zh">视频 · 讲义 · 数学更重</span></p>
+          <p class="course__desc"><span class="l-en">The standard graduate treatment: probabilistic models, generalisation, learning theory and optimisation.</span><span class="l-zh">研究生层次的机器学习课程，覆盖概率模型、泛化、学习理论与优化。</span></p>
+          <div class="course__links"><a class="pill" href="https://cs229.stanford.edu/" target="_blank" rel="noopener"><span class="l-en">cs229.stanford.edu</span><span class="l-zh">cs229.stanford.edu</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dl">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">4</span>
+        <h2><span class="l-en">Deep Learning</span><span class="l-zh">深度学习</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">One thorough course with runnable code, plus two short treatments of specific parts.</span><span class="l-zh">以一门配套可运行代码的系统课程为主，两门短课程分别处理特定内容。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">Dive into Deep Learning (d2l.ai)</span><span class="l-zh">《动手学深度学习》（d2l.ai）</span></h3>
+          <p class="course__meta"><span class="l-en">Book + code + video · Chinese and English · Free</span><span class="l-zh">书 + 代码 + 视频 · 中英文 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">A code-first textbook covering convolutional and recurrent networks, attention and generative models, with executable notebooks for every section.</span><span class="l-zh">以代码为主的教材，覆盖卷积与循环网络、注意力机制与生成模型，每节配有可运行的 notebook。</span></p>
+          <div class="course__links"><a class="pill" href="https://d2l.ai/" target="_blank" rel="noopener"><span class="l-en">d2l.ai</span><span class="l-zh">d2l.ai</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">MIT 6.S191: Introduction to Deep Learning</span><span class="l-zh">MIT 6.S191：深度学习导论</span></h3>
+          <p class="course__meta"><span class="l-en">Video · Free · Short course</span><span class="l-zh">视频 · 免费 · 短课程</span></p>
+          <p class="course__desc"><span class="l-en">A compact course covering the main network architectures and their applications.</span><span class="l-zh">短课程，用较少的讲座覆盖主要网络结构及其应用。</span></p>
+          <div class="course__links"><a class="pill" href="https://introtodeeplearning.com/" target="_blank" rel="noopener"><span class="l-en">introtodeeplearning.com</span><span class="l-zh">introtodeeplearning.com</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Stanford CS231n: Deep Learning for Computer Vision</span><span class="l-zh">Stanford CS231n：计算机视觉中的深度学习</span></h3>
+          <p class="course__meta"><span class="l-en">Video · Assignments · Free</span><span class="l-zh">视频 · 作业 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Detailed treatment of convolutional networks, training procedures and regularisation.</span><span class="l-zh">系统讲解卷积网络、训练流程与正则化。</span></p>
+          <div class="course__links"><a class="pill" href="https://cs231n.stanford.edu/" target="_blank" rel="noopener"><span class="l-en">cs231n.stanford.edu</span><span class="l-zh">cs231n.stanford.edu</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="llm">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">5</span>
+        <h2><span class="l-en">Large Language Models</span><span class="l-zh">大语言模型</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">Start with Karpathy for the mechanics of a language model, then choose a Stanford course according to scope.</span><span class="l-zh">先通过 Karpathy 理解语言模型的实现，再按范围选择一门斯坦福课程。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">Neural Networks: Zero to Hero</span><span class="l-zh">Neural Networks: Zero to Hero</span></h3>
+          <p class="course__meta"><span class="l-en">Andrej Karpathy · Video · Code · Free</span><span class="l-zh">Andrej Karpathy · 视频 · 代码 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Builds a transformer-based language model from scratch, ending with a working GPT implementation.</span><span class="l-zh">从零实现语言模型，最终得到一个可运行的 GPT。</span></p>
+          <div class="course__links"><a class="pill" href="https://karpathy.ai/zero-to-hero.html" target="_blank" rel="noopener"><span class="l-en">karpathy.ai</span><span class="l-zh">karpathy.ai</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Stanford CS224N: NLP with Deep Learning</span><span class="l-zh">Stanford CS224N：深度学习与自然语言处理</span></h3>
+          <p class="course__meta"><span class="l-en">Video · Assignments · Free</span><span class="l-zh">视频 · 作业 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Covers word representations, sequence models, attention, transformers and large-scale language models.</span><span class="l-zh">覆盖词表示、序列模型、注意力、Transformer 与大规模语言模型。</span></p>
+          <div class="course__links"><a class="pill" href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener"><span class="l-en">cs224n</span><span class="l-zh">cs224n</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Stanford CS336: Language Modeling from Scratch</span><span class="l-zh">Stanford CS336：从零构建语言模型</span></h3>
+          <p class="course__meta"><span class="l-en">Video · Assignments · Advanced</span><span class="l-zh">视频 · 作业 · 进阶</span></p>
+          <p class="course__desc"><span class="l-en">Treats the full training pipeline: data, tokenisation, architectures, scaling laws, evaluation and alignment.</span><span class="l-zh">覆盖完整训练流程：数据、分词、结构、缩放规律、评估与对齐。</span></p>
+          <div class="course__links"><a class="pill" href="https://stanford-cs336.github.io/spring2025/" target="_blank" rel="noopener"><span class="l-en">cs336</span><span class="l-zh">cs336</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="agents">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">6</span>
+        <h2><span class="l-en">Agents</span><span class="l-zh">智能体</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">One course for the research framing, one for implementation, and a collection of short framework courses.</span><span class="l-zh">一门讲研究框架，一门讲实现，另有短期框架课程。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">UC Berkeley LLM Agents MOOC</span><span class="l-zh">UC Berkeley LLM Agents MOOC</span></h3>
+          <p class="course__meta"><span class="l-en">CS294/194-196 · Video · Free · Two seasons</span><span class="l-zh">CS294/194-196 · 视频 · 免费 · 两季</span></p>
+          <p class="course__desc"><span class="l-en">Lectures on reasoning, planning, tool use and multi-agent systems, given by groups working on agents.</span><span class="l-zh">由从事 agent 研究的团队讲授推理、规划、工具调用与多智能体系统。</span></p>
+          <div class="course__links"><a class="pill" href="https://llmagents-learning.org/f24" target="_blank" rel="noopener"><span class="l-en">2024 season</span><span class="l-zh">2024 系列</span></a><a class="pill" href="https://llmagents-learning.org/sp25" target="_blank" rel="noopener"><span class="l-en">2025 advanced</span><span class="l-zh">2025 进阶</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Hugging Face Agents Course</span><span class="l-zh">Hugging Face Agents 课程</span></h3>
+          <p class="course__meta"><span class="l-en">Free · Hands-on · Exercises</span><span class="l-zh">免费 · 动手 · 有练习</span></p>
+          <p class="course__desc"><span class="l-en">A practical course in which an agent is built step by step with the agents libraries.</span><span class="l-zh">实践课程，逐步搭建一个 agent，并配有练习。</span></p>
+          <div class="course__links"><a class="pill" href="https://huggingface.co/learn/agents-course" target="_blank" rel="noopener"><span class="l-en">huggingface.co</span><span class="l-zh">huggingface.co</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">DeepLearning.AI short courses</span><span class="l-zh">DeepLearning.AI 短课程</span></h3>
+          <p class="course__meta"><span class="l-en">1–2 hours each · Free · Framework-specific</span><span class="l-zh">每门 1–2 小时 · 免费 · 针对具体框架</span></p>
+          <p class="course__desc"><span class="l-en">Short courses on specific frameworks and techniques: LangGraph, tool use, multi-agent workflows.</span><span class="l-zh">围绕具体框架与技术的短课程：LangGraph、工具调用、多智能体流程。</span></p>
+          <div class="course__links"><a class="pill" href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noopener"><span class="l-en">deeplearning.ai</span><span class="l-zh">deeplearning.ai</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="gnn">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">7</span>
+        <h2><span class="l-en">Graph Neural Networks</span><span class="l-zh">图神经网络</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">Where general machine learning meets atomistic modelling.</span><span class="l-zh">通用机器学习与原子尺度建模在此交汇。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">Stanford CS224W: Machine Learning with Graphs</span><span class="l-zh">Stanford CS224W：图机器学习</span></h3>
+          <p class="course__meta"><span class="l-en">Jure Leskovec · Video · Assignments · Free</span><span class="l-zh">Jure Leskovec · 视频 · 作业 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Graph representation learning, message passing and graph neural networks.</span><span class="l-zh">图表示学习、消息传递与图神经网络。</span></p>
+          <div class="course__links"><a class="pill" href="https://web.stanford.edu/class/cs224w/" target="_blank" rel="noopener"><span class="l-en">cs224w</span><span class="l-zh">cs224w</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Geometric Deep Learning (AMMI course)</span><span class="l-zh">Geometric Deep Learning（AMMI 课程）</span></h3>
+          <p class="course__meta"><span class="l-en">Bronstein et al. · Video · Free</span><span class="l-zh">Bronstein 等 · 视频 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Symmetry and equivariance as the organising principles behind graph, group and gauge-equivariant networks.</span><span class="l-zh">以对称性与等变性为主线，解释图网络与等变网络的构造原则。</span></p>
+          <div class="course__links"><a class="pill" href="https://geometricdeeplearning.com/" target="_blank" rel="noopener"><span class="l-en">geometricdeeplearning.com</span><span class="l-zh">geometricdeeplearning.com</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">e3nn</span><span class="l-zh">e3nn</span></h3>
+          <p class="course__meta"><span class="l-en">Official tutorials · Notebooks · Free</span><span class="l-zh">官方教程 · Notebook · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Implementation of E(3)-equivariant neural networks; the reference used by several atomistic models.</span><span class="l-zh">E(3) 等变网络的实现库，多个原子尺度模型以其为基础。</span></p>
+          <div class="course__links"><a class="pill" href="https://docs.e3nn.org/en/stable/" target="_blank" rel="noopener"><span class="l-en">docs.e3nn.org</span><span class="l-zh">docs.e3nn.org</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rl">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">8</span>
+        <h2><span class="l-en">Reinforcement Learning</span><span class="l-zh">强化学习</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">Silver for the concepts, CS285 for deep reinforcement learning, the remaining two for practice and reference.</span><span class="l-zh">Silver 建立概念，CS285 讲深度强化学习，另两项用于实践与参考。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">David Silver, UCL Reinforcement Learning course</span><span class="l-zh">David Silver UCL 强化学习课程</span></h3>
+          <p class="course__meta"><span class="l-en">Video · Free · Classic</span><span class="l-zh">视频 · 免费 · 经典</span></p>
+          <p class="course__desc"><span class="l-en">Ten lectures covering Markov decision processes, dynamic programming, model-free methods, function approximation and policy gradients.</span><span class="l-zh">十讲课程，覆盖马尔可夫决策过程、动态规划、无模型方法、函数逼近与策略梯度。</span></p>
+          <div class="course__links"><a class="pill" href="https://www.davidsilver.uk/teaching/" target="_blank" rel="noopener"><span class="l-en">davidsilver.uk</span><span class="l-zh">davidsilver.uk</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">UC Berkeley CS285: Deep Reinforcement Learning</span><span class="l-zh">UC Berkeley CS285：深度强化学习</span></h3>
+          <p class="course__meta"><span class="l-en">Sergey Levine · Video · Assignments</span><span class="l-zh">Sergey Levine · 视频 · 作业</span></p>
+          <p class="course__desc"><span class="l-en">A full course on deep reinforcement learning, including model-based methods and offline RL.</span><span class="l-zh">完整的深度强化学习课程，包括基于模型的方法与离线强化学习。</span></p>
+          <div class="course__links"><a class="pill" href="https://rail.eecs.berkeley.edu/deeprlcourse/" target="_blank" rel="noopener"><span class="l-en">rail.eecs.berkeley.edu</span><span class="l-zh">rail.eecs.berkeley.edu</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Spinning Up and Hugging Face Deep RL Course</span><span class="l-zh">Spinning Up 与 Hugging Face 深度强化学习课程</span></h3>
+          <p class="course__meta"><span class="l-en">Practice · Code · Free</span><span class="l-zh">实践 · 代码 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Code-first introductions to the standard algorithms and their implementations.</span><span class="l-zh">以代码为主的强化学习入门，讲解常用算法及其实现。</span></p>
+          <div class="course__links"><a class="pill" href="https://spinningup.openai.com/" target="_blank" rel="noopener"><span class="l-en">Spinning Up</span><span class="l-zh">Spinning Up</span></a><a class="pill" href="https://huggingface.co/learn/deep-rl-course" target="_blank" rel="noopener"><span class="l-en">HF Deep RL</span><span class="l-zh">HF Deep RL</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Sutton and Barto, Reinforcement Learning: An Introduction</span><span class="l-zh">Sutton &amp; Barto《强化学习导论》</span></h3>
+          <p class="course__meta"><span class="l-en">Textbook · Free PDF from the authors</span><span class="l-zh">教材 · 作者官网免费 PDF</span></p>
+          <p class="course__desc"><span class="l-en">The standard reference for the field.</span><span class="l-zh">该领域的标准教材。</span></p>
+          <div class="course__links"><a class="pill" href="http://incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener"><span class="l-en">incompleteideas.net</span><span class="l-zh">incompleteideas.net</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="opt">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">9</span>
+        <h2><span class="l-en">Optimisation</span><span class="l-zh">优化</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">Relevant when a model trains poorly, or when a materials-selection problem is formulated as an optimisation.</span><span class="l-zh">用于理解训练不收敛的原因，以及把材料筛选表述为优化问题。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">Stanford EE364A: Convex Optimization</span><span class="l-zh">Stanford EE364A：凸优化</span></h3>
+          <p class="course__meta"><span class="l-en">Stephen Boyd · Video · Free textbook</span><span class="l-zh">Stephen Boyd · 视频 · 教材免费</span></p>
+          <p class="course__desc"><span class="l-en">Convex sets, convex functions, duality and the standard problem classes, with applications.</span><span class="l-zh">凸集、凸函数、对偶与标准问题类型，并给出应用实例。</span></p>
+          <div class="course__links"><a class="pill" href="https://web.stanford.edu/class/ee364a/" target="_blank" rel="noopener"><span class="l-en">EE364A</span><span class="l-zh">EE364A</span></a><a class="pill" href="https://web.stanford.edu/~boyd/cvxbook/" target="_blank" rel="noopener"><span class="l-en">Textbook</span><span class="l-zh">教材</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="db">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">10</span>
+        <h2><span class="l-en">Databases</span><span class="l-zh">数据库</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">A database course, a workshop on Materials Project tools, and the interfaces used in daily materials work.</span><span class="l-zh">一门数据库课程、一套 Materials Project 工具实践，以及日常工作会用到的接口。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">CMU 15-445: Introduction to Database Systems</span><span class="l-zh">CMU 15-445：数据库系统导论</span></h3>
+          <p class="course__meta"><span class="l-en">Andy Pavlo · Video · Assignments · Free</span><span class="l-zh">Andy Pavlo · 视频 · 作业 · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Storage, indexing, query execution and transactions, with a full set of programming assignments.</span><span class="l-zh">存储、索引、查询执行与事务，配有完整的编程作业。</span></p>
+          <div class="course__links"><a class="pill" href="https://15445.courses.cs.cmu.edu/" target="_blank" rel="noopener"><span class="l-en">15-445</span><span class="l-zh">15-445</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Materials Project Workshop</span><span class="l-zh">Materials Project 实战 workshop</span></h3>
+          <p class="course__meta"><span class="l-en">Persson group · 8 lessons · Exercise notebooks · BSD-3</span><span class="l-zh">Persson 组 · 8 讲 · 练习 notebook · BSD-3</span></p>
+          <p class="course__desc"><span class="l-en">Eight lessons with exercise and solution notebooks: pymatgen basics, heterointerfaces, the API, automated DFT, synthesis data and mpcontribs. 2021 recordings are available.</span><span class="l-zh">八讲课程，含练习与解答 notebook：pymatgen 基础、异质界面、API、自动化 DFT、合成数据与 mpcontribs；另有 2021 年录像。</span></p>
+          <div class="course__links"><a class="pill" href="https://github.com/materialsproject/workshop" target="_blank" rel="noopener"><span class="l-en">GitHub</span><span class="l-zh">GitHub</span></a><a class="pill" href="https://www.youtube.com/playlist?list=PLTjFYVNE7LTi6kGvPAF7DDQYj0KDL-vQL" target="_blank" rel="noopener"><span class="l-en">Recordings</span><span class="l-zh">录像</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Materials Project API and pymatgen</span><span class="l-zh">Materials Project API 与 pymatgen</span></h3>
+          <p class="course__meta"><span class="l-en">Documentation and tutorials · Python · Free</span><span class="l-zh">文档与教程 · Python · 免费</span></p>
+          <p class="course__desc"><span class="l-en">Programmatic access to the Materials Project database, and the structure and analysis toolkit.</span><span class="l-zh">以编程方式访问 Materials Project 数据库，以及结构处理与分析的 pymatgen 工具。</span></p>
+          <div class="course__links"><a class="pill" href="https://docs.materialsproject.org/" target="_blank" rel="noopener"><span class="l-en">MP API</span><span class="l-zh">MP API</span></a><a class="pill" href="https://pymatgen.org/" target="_blank" rel="noopener"><span class="l-en">pymatgen</span><span class="l-zh">pymatgen</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">ASE database</span><span class="l-zh">ASE 数据库</span></h3>
+          <p class="course__meta"><span class="l-en">Documentation · Local SQLite · Free</span><span class="l-zh">文档 · 本地 SQLite · 免费</span></p>
+          <p class="course__desc"><span class="l-en">A local database interface for storing and querying structures, calculations and their results.</span><span class="l-zh">本地数据库接口，用于存储与查询结构、计算及其结果。</span></p>
+          <div class="course__links"><a class="pill" href="https://docs.ase-lib.org/ase/db/db.html" target="_blank" rel="noopener"><span class="l-en">ASE db</span><span class="l-zh">ASE db</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="a4s">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="section__num">11</span>
+        <h2><span class="l-en">AI for Science</span><span class="l-zh">面向材料与化学的机器学习</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">Textbooks and courses written for chemistry and materials readers.</span><span class="l-zh">面向化学与材料读者的教材与课程。</span></p>
+      <div class="courses">
+        <article class="course">
+          <h3><span class="l-en">Deep Learning for Molecules and Materials</span><span class="l-zh">《Deep Learning for Molecules and Materials》</span></h3>
+          <p class="course__meta"><span class="l-en">Andrew White · Free online book · CC BY-NC 3.0</span><span class="l-zh">Andrew White · 免费在线书 · CC BY-NC 3.0</span></p>
+          <p class="course__desc"><span class="l-en">Introduces molecular and crystal representations, graph neural networks and equivariant models for chemical and materials problems.</span><span class="l-zh">介绍分子与晶体表示、图神经网络与等变模型及其在化学与材料问题中的应用。</span></p>
+          <div class="course__links"><a class="pill" href="https://dmol.pub/" target="_blank" rel="noopener"><span class="l-en">dmol.pub</span><span class="l-zh">dmol.pub</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">NANOx81: Data Science in Materials Science</span><span class="l-zh">NANOx81：材料科学中的数据科学</span></h3>
+          <p class="course__meta"><span class="l-en">Shyueping Ong · UC San Diego · Course + recordings · BSD-3 code</span><span class="l-zh">Shyueping Ong · UC San Diego · 课程 + 录像 · 代码 BSD-3</span></p>
+          <p class="course__desc"><span class="l-en">A course on data-driven materials science: data acquisition, descriptors, statistical learning and applications, with lecture recordings.</span><span class="l-zh">材料数据科学课程，涵盖数据获取、描述符、统计学习方法与应用，配有课堂录像。</span></p>
+          <div class="course__links"><a class="pill" href="https://materialyzeai.github.io/nano281/" target="_blank" rel="noopener"><span class="l-en">NANOx81</span><span class="l-zh">NANOx81</span></a><a class="pill" href="https://github.com/materialyzeai/nano281" target="_blank" rel="noopener"><span class="l-en">GitHub</span><span class="l-zh">GitHub</span></a><a class="pill" href="https://www.youtube.com/playlist?list=PLzGGfTpqE6yq8B028qutvAmCysRyjaT1A" target="_blank" rel="noopener"><span class="l-en">YouTube</span><span class="l-zh">YouTube</span></a></div>
+        </article>
+        <article class="course">
+          <h3><span class="l-en">Machine Learning for Materials</span><span class="l-zh">《Machine Learning for Materials》</span></h3>
+          <p class="course__meta"><span class="l-en">Aron Walsh · Notebooks + slides · No recordings · CC0-1.0</span><span class="l-zh">Aron Walsh · 讲义 notebook + 幻灯片 · 无录像 · CC0-1.0</span></p>
+          <p class="course__desc"><span class="l-en">Nine lectures on machine learning for materials, written as executable notebooks with a slide deck for each lecture; there are no recorded lectures.</span><span class="l-zh">九讲材料机器学习课程，正文为可运行的 notebook，每讲配有幻灯片；没有课堂录像。</span></p>
+          <div class="course__links"><a class="pill" href="https://aronwalsh.github.io/MLforMaterials/Overview.html" target="_blank" rel="noopener"><span class="l-en">Course site</span><span class="l-zh">课程主页</span></a><a class="pill" href="https://github.com/aronwalsh/MLforMaterials" target="_blank" rel="noopener"><span class="l-en">GitHub</span><span class="l-zh">GitHub</span></a><a class="pill" href="https://speakerdeck.com/aronwalsh" target="_blank" rel="noopener"><span class="l-en">Slides</span><span class="l-zh">幻灯片</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="path">
+    <div class="wrap">
+      <div class="section__head">
+        <h2><span class="l-en">Suggested route</span><span class="l-zh">建议路线</span></h2>
+      </div>
+      <p class="lead"><span class="l-en">The order in which the courses above build on each other. The materials foundations run in parallel with steps 01–02 and meet the AI track at step 04; electives follow the project.</span><span class="l-zh">以上课程的依赖顺序。材料科学基础与第 01–02 步并行推进，并在第 04 步与 AI 主线汇合；选修按课题决定。</span></p>
+      <ol class="steps">
+        <li>
+          <a class="steps__link" href="#ml">
+            <span class="steps__num">01</span>
+            <div class="steps__body">
+              <div class="steps__title"><strong><span class="l-en">Machine learning</span><span class="l-zh">机器学习</span></strong><span class="steps__go" aria-hidden="true">→</span></div>
+              <span><span class="l-en">Andrew Ng or Hung-yi Lee; one of the two. The materials track can be started at the same time; the intuition-first mathematics (3Blue1Brown, MIT 18.06) is taken as needed.</span><span class="l-zh">吴恩达或李宏毅，选一门。材料线可与本步同时开始；数学直觉类材料（3Blue1Brown、MIT 18.06）按需补看。</span></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="steps__link" href="#dl">
+            <span class="steps__num">02</span>
+            <div class="steps__body">
+              <div class="steps__title"><strong><span class="l-en">Deep learning</span><span class="l-zh">深度学习</span></strong><span class="steps__go" aria-hidden="true">→</span></div>
+              <span><span class="l-en">d2l, reproducing the code by hand.</span><span class="l-zh">d2l，并动手实现书中的代码。</span></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="steps__link" href="#materials">
+            <span class="steps__num">03</span>
+            <div class="steps__body">
+              <div class="steps__title"><strong><span class="l-en">Materials foundations</span><span class="l-zh">材料科学基础</span></strong><span class="steps__go" aria-hidden="true">→</span></div>
+              <span><span class="l-en">Thermodynamics (Ceder, MSE 201) and the density-functional-theory course (Penn State, 2024). Run this track in parallel with steps 01–02: it supplies the language for reading computed energies and phase stability, and leads directly into step 04. The solid-state physics and solid-state chemistry series are electives for the electronic-structure background.</span><span class="l-zh">热力学（Ceder，MSE 201）与密度泛函理论课程（宾州州立，2024）。与第 01–02 步并行推进：它是解读计算能量与相稳定性的语言，并直接承接第 04 步。固体物理与固体化学部分作为选修，在需要电子结构背景时补看。</span></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="steps__link" href="#gnn">
+            <span class="steps__num">04</span>
+            <div class="steps__body">
+              <div class="steps__title"><strong><span class="l-en">Graphs and atomistic learning</span><span class="l-zh">图神经网络与原子尺度学习</span></strong><span class="steps__go" aria-hidden="true">→</span></div>
+              <span><span class="l-en">CS224W and dmol.pub in parallel; then practical work on project data with NANOx81 and the Materials Project workshop. This is where the materials track and the AI track meet.</span><span class="l-zh">CS224W 与 dmol.pub 并行；随后用 NANOx81 与 Materials Project workshop 在课题数据上练习。材料线与 AI 主线在此汇合。</span></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="steps__link" href="#llm">
+            <span class="steps__num">05</span>
+            <div class="steps__body">
+              <div class="steps__title"><strong><span class="l-en">Electives</span><span class="l-zh">选修</span></strong><span class="steps__go" aria-hidden="true">→</span></div>
+              <span><span class="l-en">LLMs (Karpathy or CS224N), agents (Berkeley MOOC), reinforcement learning (CS285), as the project requires.</span><span class="l-zh">LLM（Karpathy 或 CS224N）、Agents（Berkeley MOOC）、强化学习（CS285），按课题需要选修。</span></span>
+            </div>
+          </a>
+        </li>
+      </ol>
+      <div class="callout"><span class="l-en">Optimisation and databases are best studied when a concrete problem requires them. For materials work it is generally more productive to begin with real data from one’s own project — for instance a short task with MACE or CHGNet — than to complete every course first.</span><span class="l-zh">优化与数据库适合在遇到具体问题时再学。对材料研究而言，尽早使用本课题的真实数据（例如用 MACE 或 CHGNet 跑一个小任务）通常比先看完所有课程更有效。</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <div class="footer__brand">
+        <img class="footer__logo" src="assets/img/logo/AtomisticIntelligenceLab_horizontal_white.svg" alt="Atomistic Intelligence Lab">
+        <span class="footer__cn l-zh">原子智能实验室</span>
+      </div>
+      <div>
+        <span class="l-en">Institute of AI Innovation and Industry (AI³), Fudan University</span>
+        <span class="l-zh">复旦大学人工智能创新与产业研究院（AI³）</span>
+      </div>
+      <div class="footer__checked"><span class="l-en">Course links checked December 2026.</span><span class="l-zh">课程链接最后核查：2026 年 12 月。</span></div>
+    </div>
+    <div class="footer__links">
+      <a href="https://atomisticintelligence.github.io/" target="_blank" rel="noopener">Lab site</a>
+      <a href="https://github.com/AtomisticIntelligence" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://ai3.fudan.edu.cn/" target="_blank" rel="noopener">Fudan AI³</a>
+    </div>
+  </div>
+  <div class="wrap footer__copy">
+    © <span id="year">2026</span>
+    <span class="l-en">Atomistic Intelligence Lab, Fudan University</span>
+    <span class="l-zh">复旦大学 原子智能实验室</span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
