@@ -11,9 +11,9 @@ Study guide material for the AtomisticIntelligence group.
   - 面向材料／化学背景、AI 零基础学生的总览页：五个学习方向各推荐一门课，并说明范围、学习次序与选课标准。
 - [`courses.html`](courses.html) — **课程目录 / Course catalogue**
   - The complete course and textbook list with links, in learning order: prerequisites, materials
-    science foundations, machine learning, deep learning, LLMs, agents, graph neural networks,
+    science foundations, density functional theory, machine learning, deep learning, LLMs, agents, graph neural networks,
     reinforcement learning, optimisation, databases, and the dependency route between them.
-  - 完整课程与教材清单（含链接），按学习顺序排列：前置基础、材料科学基础、机器学习、深度学习、
+  - 完整课程与教材清单（含链接），按学习顺序排列：前置基础、材料科学基础、密度泛函理论、机器学习、深度学习、
     大语言模型、智能体、图神经网络、强化学习、优化、数据库，以及课程之间的依赖路线。
 - `assets/css/site.css` — shared styles for both pages（两页共用的样式）
 - `assets/js/site.js` — shared behaviour: language switch, mobile menu（共用脚本：语言切换、移动端菜单）
@@ -29,15 +29,26 @@ offline). Serve the folder locally and open the entry page:
 python3 -m http.server 8000   # then open http://127.0.0.1:8000/
 ```
 
-If the repository is published with GitHub Pages, `index.html` is the entry page and
-`courses.html` is reached from the top navigation.
+## Live site / 线上地址
+
+Published from this repository with GitHub Pages:
+
+- Overview — <https://atomistics.ai/StudyGuide/>
+- Course catalogue — <https://atomistics.ai/StudyGuide/courses.html>
+
+`atomistics.ai` is the custom domain of the lab site
+([AtomisticIntelligence.github.io](https://github.com/AtomisticIntelligence/AtomisticIntelligence.github.io)),
+and GitHub serves project pages under it as `https://atomistics.ai/<repository>/`, so no `CNAME`
+file is needed here. The lab site links to the guide from its
+[Resources](https://atomistics.ai/resources.html) page. Pushing to `main` publishes within a minute;
+`.nojekyll` keeps the `assets/` folder from being processed by Jekyll.
 
 ## Page structure
 
 | Page | Role | Contents |
 | --- | --- | --- |
 | `index.html` | Overview | Hero, five `.area` blocks, `.notes` (other topics / study order / selection criteria), footer |
-| `courses.html` | Catalogue | Hero with a back link, `#toc` chips, eleven `.section` blocks, `.steps` route |
+| `courses.html` | Catalogue | Hero with a back link, `#toc` chips, twelve `.section` blocks, `.steps` route |
 
 Both pages share `assets/css/site.css` and `assets/js/site.js`; page titles come from
 `data-title-zh` / `data-title-en` on `<body>`, so the language switch also swaps the browser title.
