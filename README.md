@@ -8,8 +8,8 @@ Published at <https://atomistics.ai/StudyGuide/>.
 ## Contents
 
 - [`index.html`](index.html) — **study guide overview** (entry page)
-  - Five study areas, one recommended course per area, plus notes on scope, study order and
-    selection criteria.
+  - Four study areas, one recommended course per area (machine learning and deep learning are
+    combined into one area), plus notes on scope, study order and selection criteria.
 - [`courses.html`](courses.html) — **course catalogue**
   - The complete course and textbook list with links, in learning order: prerequisites, materials
     science foundations, density functional theory, machine learning, deep learning, LLMs, agents,
@@ -47,7 +47,7 @@ python3 -m http.server 8000   # then open http://127.0.0.1:8000/
 
 | Page | Role | Contents |
 | --- | --- | --- |
-| `index.html` | Overview | Hero, five `.area` blocks, `.notes` (other topics / study order / selection criteria), footer |
+| `index.html` | Overview | Hero, four `.area` blocks, `.notes` (other topics / study order / selection criteria), footer |
 | `courses.html` | Catalogue | Hero with a back link, `#toc` chips, twelve `.section` blocks, `.steps` route |
 
 Both pages share `assets/css/site.css` and `assets/js/site.js`; page titles come from
@@ -94,7 +94,7 @@ language spans — if you add only one, the other language shows a blank line:
 To add a whole section, copy a `<section class="section" id="…">` block (heading, `.lead`,
 `.courses` grid) and add the matching chip to the `#toc` list at the top of the page.
 
-The five homepage recommendations are edited in `index.html`: each `.area` block holds an
+The four homepage recommendations are edited in `index.html`: each `.area` block holds an
 `.area__intro` (number, title, scope), an `.area__rec` (recommended course and links), an
 `.area__more` note (supplementary courses) and an `.area__cat` link into the catalogue.
 
